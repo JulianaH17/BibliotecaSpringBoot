@@ -11,11 +11,17 @@
 
 <h1>Sistema de Biblioteca</h1>
 
-<h2>Cadastrar Nova Categoria</h2>
+<h2 th:text="${novaCategoria.id == null ? 'Cadastrar Nova Categoria' : 'Editar Categoria'}">
+    Cadastrar Nova Categoria
+</h2>
 
 <form th:object="${novaCategoria}"
-      th:action="@{/categoria}"
+      th:action="${novaCategoria.id == null} ? @{/categoria} : @{/categoria/editar/{id}(id=${novaCategoria.id})}"
       method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <input type="hidden" th:field="*{id}">
 
     <div>
         <label>Nome:</label>
@@ -56,6 +62,11 @@
         <td th:text="${categoria.nome}"></td>
 
         <td>
+
+            <a th:href="@{/categoria/editar/{id}(id=${categoria.id})}">
+                Editar
+            </a>
+
             <form th:action="@{/categoria/excluir/{id}(id=${categoria.id})}"
                   method="post">
 

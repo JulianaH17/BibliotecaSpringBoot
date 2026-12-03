@@ -31,13 +31,29 @@ public class AutorController {
         return "redirect:/autores";
     }
 
-    @PostMapping("/editar/{index}")
-    public String editar(@PathVariable Long id, Model model){
-        Autor autor = autorRepository.findById(id).orElseThrow(() -> new RuntimeException("Autor inválido!"));
+    @GetMapping("/editar/{id}")
+    public String carregarEdicao(@PathVariable Long id, Model model) {
 
-        model.addAttribute("autor", autor);
+        Autor autor = autorRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Autor inválido!"));
+
+        model.addAttribute("novoAutor", autor);
+        model.addAttribute("autores", autorRepository.findAll());
+
         return "autores/novo";
     }
+
+    @PostMapping("/editar/{id}")
+    public String editar(
+            @PathVariable("id") Long id,
+            @ModelAttribute("novoAutor") Autor autor){
+
+        autor.setId(id);
+        autorRepository.save(autor);
+
+        return "redirect:/autores";
+    }
+
 
     @PostMapping("/excluir/{id}")
     public String excluir(@PathVariable("id") Long id) {

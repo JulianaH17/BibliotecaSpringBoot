@@ -31,6 +31,18 @@ public class CategoriaController {
         return "redirect:/categoria";
     }
 
+    @GetMapping("/editar/{id}")
+    public String carregarEdicao(@PathVariable Long id, Model model) {
+
+        Categoria categoria = categoriaRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Categoria inválida!"));
+
+        model.addAttribute("novaCategoria", categoria);
+        model.addAttribute("categorias", categoriaRepository.findAll());
+
+        return "categoria/cadastro";
+    }
+
     @PostMapping("/editar/{id}")
     public String editarCategoria(
             @PathVariable Long id,

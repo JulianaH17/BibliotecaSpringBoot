@@ -12,11 +12,15 @@
 <h1>Sistema de Biblioteca</h1>
 
 <!-- FORMULÁRIO ÚNICO DE CADASTRO -->
-<h2>Cadastrar Novo Autor</h2>
+<h2 th:text="${novoAutor.id == null ? 'Cadastrar Novo Autor' : 'Editar Autor'}">
+    Cadastrar Novo Autor
+</h2>
 
 <form th:object="${novoAutor}"
-      th:action="@{/autores}"
+      th:action="${novoAutor.id == null} ? @{/autores} : @{/autores/editar/{id}(id=${novoAutor.id})}"
       method="post">
+
+    <input type="hidden" th:field="*{id}">
 
     <div>
         <label>Nome:</label>
@@ -38,7 +42,10 @@
         <input type="text" th:field="*{dataNascimento}" required>
     </div>
     <br>
-    <button type="submit">Salvar Autor</button>
+    <button type="submit"
+            th:text="${novoAutor.id == null ? 'Salvar Autor' : 'Atualizar Autor'}">
+        Salvar Autor
+    </button>
 
 </form>
 
@@ -78,6 +85,11 @@
 
 
         <td>
+
+            <a th:href="@{/autores/editar/{id}(id=${autor.id})}">
+                Editar
+            </a>
+
             <form th:action="@{/autores/excluir/{id}(id=${autor.id})}"
                   method="post">
 

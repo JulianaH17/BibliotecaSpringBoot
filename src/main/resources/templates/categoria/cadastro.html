@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Categoria</title>
+</head>
+
+<body>
+
+<h1>Sistema de Biblioteca</h1>
+
+<h2>Cadastrar Nova Categoria</h2>
+
+<form th:object="${novaCategoria}"
+      th:action="@{/categoria}"
+      method="post">
+
+    <div>
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required>
+    </div>
+
+    <br>
+
+    <button type="submit">Salvar Categoria</button>
+
+</form>
+
+<hr>
+
+<h2>Categorias Cadastradas</h2>
+
+<p th:if="${#lists.isEmpty(categorias)}">
+    Nenhuma categoria cadastrada ainda.
+</p>
+
+<table border="1" cellpadding="8"
+       th:if="${!#lists.isEmpty(categorias)}">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="categoria : ${categorias}">
+
+        <td th:text="${categoria.id}"></td>
+
+        <td th:text="${categoria.nome}"></td>
+
+        <td>
+            <form th:action="@{/categoria/excluir/{id}(id=${categoria.id})}"
+                  method="post">
+
+                <button type="submit">Excluir</button>
+
+            </form>
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

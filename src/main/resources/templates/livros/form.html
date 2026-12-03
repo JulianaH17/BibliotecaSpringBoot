@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Biblioteca</title>
+</head>
+
+<body>
+
+<h1>Sistema de Biblioteca</h1>
+
+<h2 th:text="${novoLivro.id == null ? 'Cadastrar Novo Livro' : 'Editar Livro'}">
+    Cadastrar Novo Livro
+</h2>
+
+<form th:object="${novoLivro}"
+      th:action="@{/livros}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label>Título:</label>
+        <input type="text" th:field="*{titulo}" required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Autor:</label>
+
+        <select name="autorId" required>
+            <option value="">Selecione um autor</option>
+
+            <option th:each="aut : ${autores}"
+                    th:value="${aut.id}"
+                    th:text="${aut.nome}"
+                    th:selected="${aut.id == novoLivro.autor?.id}">
+            </option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Categoria:</label>
+
+        <select name="categoriaId" required>
+            <option value="">Selecione uma categoria</option>
+
+            <option th:each="cat : ${categorias}"
+                    th:value="${cat.id}"
+                    th:text="${cat.nome}"
+                    th:selected="${cat.id == novoLivro.categoria?.id}">
+            </option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>ISBN:</label>
+        <input type="text" th:field="*{isbn}" required>
+    </div>
+
+    <br>
+
+    <button type="submit"
+            th:text="${novoLivro.id == null ? 'Salvar Livro' : 'Atualizar Livro'}">
+        Salvar Livro
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Livros Cadastrados</h2>
+
+<p th:if="${#lists.isEmpty(livros)}">
+    Nenhum livro cadastrado ainda.
+</p>
+
+<table border="1" cellpadding="8"
+       th:if="${!#lists.isEmpty(livros)}">
+
+    <thead>
+    <tr>
+        <th>Título</th>
+        <th>Autor</th>
+        <th>Categoria</th>
+        <th>ISBN</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="livro : ${livros}">
+
+        <td th:text="${livro.titulo}"></td>
+
+        <td th:text="${livro.autor?.nome}"></td>
+
+        <td th:text="${livro.categoria?.nome}"></td>
+
+        <td th:text="${livro.isbn}"></td>
+
+        <td>
+
+            <a th:href="@{/livros/editar/{id}(id=${livro.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/livros/excluir/{id}(id=${livro.id})}"
+                  method="post">
+
+                <button type="submit">Excluir</button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

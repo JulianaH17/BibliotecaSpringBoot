@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Biblioteca</title>
+</head>
+
+<body>
+
+<h1>Sistema de Biblioteca</h1>
+
+<!-- FORMULÁRIO ÚNICO DE CADASTRO -->
+<h2>Cadastrar Novo Autor</h2>
+
+<form th:object="${novoAutor}"
+      th:action="@{/autores}"
+      method="post">
+
+    <div>
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required>
+    </div>
+    <br>
+    <div>
+        <label>Biografia:</label>
+        <input type="text" th:field="*{biografia}" required>
+    </div>
+    <br>
+    <div>
+        <label>Nacionalidade:</label>
+        <input type="text" th:field="*{nacionalidade}" required>
+    </div>
+    <br>
+    <div>
+        <label>Data de Nascimento:</label>
+        <input type="text" th:field="*{dataNascimento}" required>
+    </div>
+    <br>
+    <button type="submit">Salvar Autor</button>
+
+</form>
+
+<hr>
+
+<!-- LISTAGEM DE LIVROS -->
+<h2>Autores Cadastrados</h2>
+
+<p th:if="${#lists.isEmpty(autores)}">
+    Nenhum autor cadastrado ainda.
+</p>
+
+<table border="1" cellpadding="8"
+       th:if="${!#lists.isEmpty(autores)}">
+
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>Biografia</th>
+        <th>Nacionalidade</th>
+        <th>Data de Nascimento</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="autor : ${autores}">
+
+        <td th:text="${autor.nome}"></td>
+
+        <td th:text="${autor.biografia}"></td>
+
+        <td th:text="${autor.nacionalidade}"></td>
+
+        <td th:text="${autor.dataNascimento}"></td>
+
+
+        <td>
+            <form th:action="@{/autores/excluir/{id}(id=${autor.id})}"
+                  method="post">
+
+                <button type="submit">Excluir</button>
+
+            </form>
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>
